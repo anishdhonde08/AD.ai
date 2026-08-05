@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AD.ai - AI Assistant powered by Antigravity & Groq LPU Engine">
+    <title>AD.ai - AI Assistant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Highlight.js CSS for Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header / Brand Logo -->
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#93c5fd" />
+                            <rect x="22" y="24" width="20" height="16" rx="5" fill="#0f172a" />
+                            <circle cx="28" cy="32" r="2.5" fill="#60a5fa" />
+                            <circle cx="36" cy="32" r="2.5" fill="#60a5fa" />
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h2>AD.ai</h2>
+                        <span class="sub-text">HERE FOR DATA</span>
+                    </div>
+                </div>
+                <button class="icon-btn mobile-only" id="closeSidebarBtn" title="Close Sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Top Navigation -->
+            <div class="sidebar-nav">
+                <button class="nav-item new-chat-nav" id="newChatBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New chat</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Sidebar Content (Unified Dynamic Chat History) -->
+            <div class="sidebar-scroll">
+                <div class="history-section">
+                    <div class="history-group-header">
+                        <span class="group-title"><i class="fa-solid fa-clock-rotate-left"></i> Chat History</span>
+                        <button class="text-btn" id="clearHistoryBtn" title="Clear all history">Clear</button>
+                    </div>
+                    <ul class="history-list" id="historyList">
+                        <!-- Dynamic chat history populated via JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer Navigation & Settings Drawer -->
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-menu">
+                    <button class="footer-nav-item" id="sidebarThemeToggleBtn" title="Toggle Dark/Light Theme">
+                        <i class="fa-solid fa-moon"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                    <button class="footer-nav-item" id="settingsToggleBtn">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </button>
+                    <a href="auth/login.html" class="footer-nav-item user-profile-link" id="userAuthBtn">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="userAuthLabel">Sign In</span>
+                    </a>
+                </div>
+
+                <!-- Settings Drawer Panel (Model & System Controls) -->
+                <div class="settings-drawer hidden" id="settingsDrawer">
+                    <div class="drawer-header">
+                        <span><i class="fa-solid fa-sliders"></i> Model & Settings</span>
+                        <button class="icon-btn-sm" id="closeSettingsBtn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label"><i class="fa-solid fa-microchip"></i> AI Model</label>
+                        <div class="select-wrapper">
+                            <select id="modelSelect" class="form-control">
+                                <option value="llama-3.3-70b-versatile" selected>Llama 3.3 70B Versatile (Meta)</option>
+                                <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant (Meta)</option>
+                                <option value="openai/gpt-oss-120b">GPT OSS 120B (OpenAI)</option>
+                                <option value="qwen/qwen3.6-27b">Qwen 3.6 27B (Alibaba Cloud)</option>
+                                <option value="groq/compound-mini">Compound Mini (Groq)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-with-value">
+                            <label class="control-label"><i class="fa-solid fa-temperature-half"></i>
+                                Temperature</label>
+                            <span id="tempValue" class="value-badge">0.7</span>
+                        </div>
+                        <input type="range" id="tempSlider" min="0" max="1.5" step="0.1" value="0.7" class="slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label"><i class="fa-solid fa-user-gear"></i> System Persona</label>
+                        <div class="select-wrapper">
+                            <select id="personaPresetSelect" class="form-control">
+                                <option value="default">Default Helpful Assistant</option>
+                                <option value="coder">Senior Code Architect</option>
+                                <option value="writer">Creative Content Writer</option>
+                                <option value="concise">Concise & Direct Specialist</option>
+                                <option value="custom">Custom System Prompt</option>
+                            </select>
+                        </div>
+                        <textarea id="systemPromptInput" class="form-control system-prompt-area" rows="2"
+                            placeholder="Custom instructions..."></textarea>
+                    </div>
+
+                    <!-- Backend Status Card -->
+                    <div class="status-card" id="statusCard">
+                        <div class="status-indicator" id="statusDot"></div>
+                        <div class="status-info">
+                            <span class="status-title" id="statusTitle">Checking...</span>
+                            <span class="status-sub" id="statusSub">http://127.0.0.1:8000</span>
+                        </div>
+                        <button class="icon-btn-sm" id="refreshStatusBtn" title="Check Connection">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Panel -->
+        <main class="main-content">
+            <!-- Top Mobile Bar / Navigation Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="icon-btn sidebar-toggle" id="openSidebarBtn" title="Open Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="active-chat-info">
+                        <h1 class="chat-title" id="currentChatTitle">New Conversation</h1>
+                        <div class="chat-meta">
+                            <span class="meta-tag" id="activeModelTag"><i class="fa-solid fa-brain"></i> Llama 3.3
+                                70B</span>
+                            <span class="meta-tag" id="activePersonaTag"><i class="fa-solid fa-masks-theater"></i>
+                                Default</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="top-bar-actions">
+                    <button class="btn btn-secondary btn-sm" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon"></i> <span class="desktop-only">Dark Mode</span>
+                    </button>
+                    <button class="btn btn-secondary btn-sm" id="exportChatBtn" title="Export Conversation JSON">
+                        <i class="fa-solid fa-download"></i> <span class="desktop-only">Export</span>
+                    </button>
+                    <button class="btn btn-danger-ghost btn-sm" id="clearCurrentChatBtn" title="Clear Current Chat">
+                        <i class="fa-solid fa-trash-can"></i> <span class="desktop-only">Clear</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Workspace Container -->
+            <div class="workspace-container">
+                <!-- Welcome Landing Header (Mascot & Greeting) -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="mascot-section">
+                        <div class="halo-beam"></div>
+                        <div class="mascot-avatar">
+                            <svg width="60" height="60" viewBox="0 0 64 64" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g filter="url(#mascotGlow)">
+                                    <path d="M32 4 L56 32 L32 60 L8 32 Z" fill="url(#mascotGrad)" />
+                                    <rect x="20" y="24" width="24" height="16" rx="6" fill="#0c1017" />
+                                    <circle cx="27" cy="32" r="2.5" fill="#7dd3fc" />
+                                    <circle cx="37" cy="32" r="2.5" fill="#7dd3fc" />
+                                </g>
+                                <defs>
+                                    <linearGradient id="mascotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#bae6fd" />
+                                        <stop offset="50%" stop-color="#38bdf8" />
+                                        <stop offset="100%" stop-color="#2563eb" />
+                                    </linearGradient>
+                                    <filter id="mascotGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="4" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <h1 class="welcome-greeting" id="welcomeGreeting">Hallo, ready to start?</h1>
+                </div>
+
+                <!-- Active Messages Stream Container -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="chat-list" id="chatList"></div>
+                </div>
+
+                <!-- Main Input Box Container -->
+                <div class="input-area-wrapper">
+                    <div class="hero-input-box">
+                        <!-- Hidden File Input -->
+                        <input type="file" id="fileInput"
+                            accept=".pdf,.doc,.docx,.txt,.md,.csv,.json,.py,.js,.html,.css" multiple
+                            style="display: none;">
+
+                        <!-- Attachment Preview Chips Area -->
+                        <div class="attachment-preview-container hidden" id="attachmentPreviewContainer"></div>
+
+                        <!-- User Text Area -->
+                        <textarea id="userInput" class="hero-textarea" placeholder="Ask AD.ai anything..."
+                            rows="1"></textarea>
+
+                        <div class="hero-input-toolbar">
+                            <div class="toolbar-left">
+                                <button class="pill-btn icon-only" id="attachFileBtn"
+                                    title="Attach Files (PDF, Word, TXT, Docs)">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                                <button class="pill-btn" title="Data Sources">
+                                    <i class="fa-regular fa-file-lines"></i>
+                                    <span>Data Sources</span>
+                                </button>
+                                <button class="pill-btn" title="Let me think">
+                                    <i class="fa-regular fa-lightbulb"></i>
+                                    <span>Let me think</span>
+                                </button>
+                            </div>
+
+                            <div class="toolbar-right">
+                                <button class="circle-btn-subtle" id="voiceBtn" title="Voice Input (Listen & Record)">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </button>
+                                <button class="btn-stop hidden" id="stopBtn" title="Stop generating">
+                                    <i class="fa-solid fa-square"></i> Stop
+                                </button>
+                                <button class="circle-btn-send" id="sendBtn" title="Send message">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welcome Cards & Disclaimer -->
+                <div class="welcome-extra" id="welcomeExtra">
+                    <div class="prompt-grid-two">
+                        <div class="prompt-card"
+                            data-prompt="My Weekly Reports: Show me a summary of my weekly performance and metrics.">
+                            <div class="card-icon-circle">
+                                <i class="fa-regular fa-file-lines"></i>
+                            </div>
+                            <h3 class="card-title">My Weekly Reports</h3>
+                            <p class="card-desc">Your weekly reports are already here. See what I have prepared.</p>
+                        </div>
+
+                        <div class="prompt-card"
+                            data-prompt="Advanced Analysis: Analyze game-changing data insights for key performance areas.">
+                            <div class="card-icon-circle">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <h3 class="card-title">Advanced Analysis</h3>
+                            <p class="card-desc">Go beyond the basics - discover new, game-changing insights.</p>
+                        </div>
+                    </div>
+
+                    <footer class="welcome-disclaimer">
+                        <p class="disclaimer-text">
+                            Disclaimer: AD.ai uses Artificial Intelligence to generate analytical insights based on the
+                            information provided. Responses are for informational purposes only and should be verified
+                            before making business or financial decisions.
+                        </p>
+                        <div class="disclaimer-links">
+                            <a href="#">AI Use Policy</a>
+                            <span class="link-sep">/</span>
+                            <a href="#">Terms of Use</a>
+                            <span class="link-sep">/</span>
+                            <a href="#">Feedback</a>
+                            <span class="link-sep">/</span>
+                            <a href="#">About Us</a>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Libraries: Marked for Markdown, Highlight.js for Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+
+    <!-- Supabase JS SDK & Auth State Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth/js/supabase.js"></script>
+    <script src="auth/js/auth-header.js"></script>
+
+    <!-- App JavaScript -->
+    <script src="function.js"></script>
+</body>
+
+</html>

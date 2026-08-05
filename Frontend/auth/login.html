@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AD.ai - Login & Sign Up to AI Assistant">
+    <title>AD.ai - Welcome Back</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Login CSS -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <!-- Background Animated Mesh Glows -->
+    <div class="login-bg-glow glow-1"></div>
+    <div class="login-bg-glow glow-2"></div>
+    <div class="login-bg-glow glow-3"></div>
+
+    <div class="login-container">
+        <!-- Brand Header -->
+        <div class="login-brand">
+            <div class="brand-mascot">
+                <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g filter="url(#mascotGlow)">
+                        <path d="M32 4 L56 32 L32 60 L8 32 Z" fill="url(#mascotGrad)" />
+                        <rect x="20" y="24" width="24" height="16" rx="6" fill="#0c1017"/>
+                        <circle cx="27" cy="32" r="2.5" fill="#7dd3fc" class="mascot-eye"/>
+                        <circle cx="37" cy="32" r="2.5" fill="#7dd3fc" class="mascot-eye"/>
+                    </g>
+                    <defs>
+                        <linearGradient id="mascotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#bae6fd" />
+                            <stop offset="50%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#2563eb" />
+                        </linearGradient>
+                        <filter id="mascotGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="5" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
+            <h1 class="brand-name">AD.ai</h1>
+            <span class="brand-tagline">HERE FOR DATA</span>
+        </div>
+
+        <!-- Auth Glass Card -->
+        <div class="auth-card" id="authCard">
+            <!-- Form Tabs -->
+            <div class="auth-tabs" id="authTabsHeader">
+                <button type="button" class="tab-btn active" id="tabLoginBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+                <button type="button" class="tab-btn" id="tabRegisterBtn">
+                    <i class="fa-solid fa-user-plus"></i> Create Account
+                </button>
+            </div>
+
+            <!-- Active User Session Card (Displayed when logged in) -->
+            <div class="active-session-card hidden" id="activeSessionCard">
+                <div class="session-avatar">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div class="session-details">
+                    <span class="session-welcome">Welcome back,</span>
+                    <h3 class="session-name" id="sessionUserName">User</h3>
+                    <p class="session-email" id="sessionUserEmail">user@example.com</p>
+                </div>
+                <div class="session-actions">
+                    <a href="../index.html" class="submit-btn continue-btn">
+                        <span>Continue to Chat</span>
+                        <i class="fa-solid fa-comments"></i>
+                    </a>
+                    <button type="button" class="social-btn switch-account-btn" id="logoutSessionBtn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Sign Out / Switch Account</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="loginForm" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail" class="input-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="loginEmail" class="form-input" placeholder="name@example.com" required autocomplete="email">
+                    </div>
+                    <span class="field-error-text hidden" id="loginEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="loginPassword" class="input-label">Password</label>
+                        <button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot?</button>
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password-btn" data-target="loginPassword" title="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="field-error-text hidden" id="loginPasswordError"></span>
+                </div>
+
+                <button type="submit" class="submit-btn" id="loginSubmitBtn">
+                    <span>Sign In</span>
+                    <i class="fa-solid fa-arrow-right btn-icon"></i>
+                    <i class="fa-solid fa-circle-notch fa-spin spinner-icon hidden"></i>
+                </button>
+            </form>
+
+            <!-- Sign Up Form (Hidden by default) -->
+            <form id="registerForm" class="auth-form hidden" novalidate>
+                <div class="form-group">
+                    <label for="registerName" class="input-label">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user input-icon"></i>
+                        <input type="text" id="registerName" class="form-input" placeholder="Yash Sharma" required autocomplete="name">
+                    </div>
+                    <span class="field-error-text hidden" id="registerNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail" class="input-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="registerEmail" class="form-input" placeholder="name@example.com" required autocomplete="email">
+                    </div>
+                    <span class="field-error-text hidden" id="registerEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword" class="input-label">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="registerPassword" class="form-input" placeholder="At least 8 characters" required autocomplete="new-password">
+                        <button type="button" class="toggle-password-btn" data-target="registerPassword" title="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="field-error-text hidden" id="registerPasswordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerConfirmPassword" class="input-label">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="registerConfirmPassword" class="form-input" placeholder="Re-enter password" required autocomplete="new-password">
+                        <button type="button" class="toggle-password-btn" data-target="registerConfirmPassword" title="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="field-error-text hidden" id="registerConfirmPasswordError"></span>
+                </div>
+
+                <button type="submit" class="submit-btn" id="registerSubmitBtn">
+                    <span>Create Account</span>
+                    <i class="fa-solid fa-user-plus btn-icon"></i>
+                    <i class="fa-solid fa-circle-notch fa-spin spinner-icon hidden"></i>
+                </button>
+            </form>
+
+            <!-- Divider & Social Options -->
+            <div class="divider" id="socialDivider">
+                <span>Or continue with</span>
+            </div>
+
+            <div class="social-grid" id="socialGrid">
+                <button type="button" class="social-btn" id="googleLoginBtn">
+                    <i class="fa-brands fa-google social-icon-google"></i>
+                    <span>Google</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Forgot Password Modal -->
+        <div class="modal-backdrop hidden" id="forgotModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Reset Password</h3>
+                    <button type="button" class="close-modal-btn" id="closeForgotModalBtn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <p class="modal-desc">Enter your registered email address and we'll send you a password reset link.</p>
+                <form id="forgotForm" novalidate>
+                    <div class="form-group">
+                        <label for="forgotEmailInput" class="input-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="forgotEmailInput" class="form-input" placeholder="name@example.com" required>
+                        </div>
+                        <span class="field-error-text hidden" id="forgotEmailError"></span>
+                    </div>
+                    <button type="submit" class="submit-btn" id="forgotSubmitBtn">
+                        <span>Send Reset Link</span>
+                        <i class="fa-solid fa-paper-plane btn-icon"></i>
+                        <i class="fa-solid fa-circle-notch fa-spin spinner-icon hidden"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="login-footer">
+            <p>AD.ai AI Assistant • Powered by Antigravity Engine</p>
+        </footer>
+    </div>
+
+    <!-- Official Supabase JS SDK CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Toast Notifications -->
+    <script src="js/toast.js"></script>
+    <!-- Supabase App Config -->
+    <script src="js/supabase.js"></script>
+    <!-- Main Auth Controller -->
+    <script src="js/login.js"></script>
+</body>
+</html>

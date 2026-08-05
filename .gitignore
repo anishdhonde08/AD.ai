@@ -1,0 +1,21 @@
+# Environment and API keys
+.env
+*.env
+AD Antigravity0.1 - gsk_BBWoNCT6gNM.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# User data & databases
+users.db
+User/
+
+# Logs & OS files
+*.log
+.DS_Store
+.idea/
+.vscode/
